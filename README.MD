@@ -14,6 +14,44 @@ File of interest:
 - Starts and enables the Shadowsocks service and prints a connection URI and QR code.
 - Saves a summary to `/root/shadowsocks-info.txt`.
 
+## Additional script: `v2box.sh`
+
+This repository also includes `v2box.sh` — a variant of the installer optimized for Android clients such as v2rayNG and v2box. It is functionally similar to `showsocketvpn.sh` but changes some defaults and output formats to better target v2rayNG/v2box and Shadowrocket clients (for example it prints separate v2rayNG and Shadowrocket URIs and QR codes and saves details to `/root/shadowsocks-v2box.txt`).
+
+Key differences:
+- Targeted output: v2rayNG/v2box first, Shadowrocket as an alternative.
+- Slightly different default encryption recommendation and messaging targeted at those clients.
+- Saves connection info to `/root/shadowsocks-v2box.txt`.
+
+### How to run `v2box.sh`
+
+Use the same run patterns as `showsocketvpn.sh`. One-line examples follow.
+
+PowerShell (copy script to remote server and run via SSH):
+
+```powershell
+scp .\v2box.sh user@host:/tmp/; ssh user@host 'sudo bash /tmp/v2box.sh'
+```
+
+WSL (run local file inside WSL):
+
+```powershell
+wsl sudo bash /mnt/c/Users/$(whoami)/Desktop/ShadowSocketVpn/v2box.sh
+```
+
+Download & run remotely (from an SSH session on the server):
+
+```bash
+curl -sSL https://raw.githubusercontent.com/egarim/ShadowSocketVpn/main/v2box.sh -o /tmp/v2box.sh && sudo bash /tmp/v2box.sh
+```
+
+What to expect:
+- Interactive prompts for domain (DuckDNS/custom/IP), port, password, encryption method, and WebSocket path.
+- The script will attempt to install dependencies, optionally obtain TLS with acme.sh, and configure systemd service for Shadowsocks with v2ray-plugin.
+- On success it prints v2rayNG and Shadowrocket URIs and QR codes, and saves `/root/shadowsocks-v2box.txt` with the details.
+
+Security note: review the script before running and keep the saved info files secure on the server.
+
 ## Prerequisites
 
 - A compatible Debian/Ubuntu server (the script uses apt and systemd).
